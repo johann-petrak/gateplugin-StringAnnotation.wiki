@@ -10,6 +10,10 @@ This processing resource works similar to the DefaultGazetteer included in the G
 
 ## Runtime Parameters ##
 
+## Gazetteer Config and List Files ##
+
 ## Caching ##
 
 ## Indirect Annotation ##
+
+## Multithreading, Custom Duplication ##
