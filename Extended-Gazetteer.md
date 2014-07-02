@@ -9,6 +9,10 @@ This processing resource works similar to the DefaultGazetteer included in the G
 ## Init Time Parameters ##
 
 * `configFileURL` (URL, no default): the URL of the configuration file (this must be a file: URL). This can either be a file with the extension `.def` which is similar to the format used by the GATE Default Gazetteer, or the new, more expressive YAML config file format (see [Configuration and List Files](#configfile) below).
+* `caseSensitive` (boolean, default=true): if the gazetteer list entries should be stored in a case-normalized way and if the text should get case-normalized too before matching. This has to be an init time parameter because the internal data created will be different if `caseSensitive` is `false`. If `caseSensitive` is set to `false` all entries are converted to upper case. This will be done in a character-by-character fashion but the PR will also convert the whole entry, using the language specified as `caseConversionLanguage`. Thus, one-to-many case coversions (like German "ß"->"SS") and language specific conversions (like Turkish "i"->"İ") should work.
+* `caseConversionLanguage` (String, default=en): The language to use when converting an entry to all-upper-case for case normalization, if case sensitive matching is turned off. 
+
+NOTE: the parameter `gazetteerFeatureSeparator` which has been available in previous versions of this plugin has been removed. All gazetteer list files now *must* use the tab character for field separation.
 
 ## Runtime Parameters ##
 
