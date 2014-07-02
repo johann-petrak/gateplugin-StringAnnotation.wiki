@@ -19,3 +19,18 @@ The Java Regexp Annotator PR offfers an easy way to use Java regular expression 
 * `LONGEST_FIRSTRULE`: of all the rules that produce a longest match, the first one is applied
 * `LONGEST_LASTRULE`: of all the rules that produce a longest match, the last one is applied
 * `LONGEST_ALLRULES`: all rules that produce a longest match are applied 
+
+## <a name="patternfile"></a> Pattern File Format ##
+
+## Examples ##
+
+### Example 1 ###
+
+The following rule matches any of three possible strings, creating the annotation type "EmailAddress" and setting the feature "which" to the constant value "mine" for the first address and to "alternate" for the other two addresses. Also it sets the feature "string" to the actual address:
+```
+|(my.name@somewhere.com)
+|(myother.name@somewhere.com)
+|(my.name@somewhereelse.com)
+1 => EmailAddress which="mine",string=$0
+2,3 => EmailAddress which="alternate",string=$0
+```
