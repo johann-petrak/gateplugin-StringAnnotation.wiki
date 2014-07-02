@@ -1,6 +1,6 @@
-# Feature Gazetteer #8 
+# Feature Gazetteer
 
-## Overview ##
+## Overview
 
 The purpose of this gazetteer is to match gazetteer entries against the values of a feature of some annotations and then perform one of several possible actions (parameter `processingMode`) if a match is found:
 * add features to the existing features of the annotation from the lookup
