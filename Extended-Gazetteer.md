@@ -16,9 +16,26 @@ NOTE: the parameter `gazetteerFeatureSeparator` which has been available in prev
 
 ## Runtime Parameters ##
 
+* `containingAnnotationType` (String, no default):  If an annotation type is given, then matching is done only within the span of such annotations. Matches will never span across the beginning or end of an containing annotation. Containing annotations should never overlap - if they do, results are undefined and this may cause a program exception. 
+* `inputAnnotationSet` (String, default="" for the default annotation set): if specified, use the annotation set with that name instead of the default annotation set. 
+* `longestMatchOnly` (boolean, default=true): if several matches are possible at one location in the text and this is set to true, then only the longest ones are used and all matches shorter than the longest ones are ignored. 
+* `matchAtWordEndOnly` (boolean, default=true): if this is true, then the end of a match can only occur at the end of a word annotation (see parameter `wordAnnotationType`) 
+* `matchAtWordStartOnly` (boolean, default=true): if this is true, then the start of a match can only occur at the start of a word annotation (see parameter `wordAnnotationType`)
+* `outputAnnotationSet` (String, default="" for the default annotation set): if specified, use the annotation set with that name instead of the default annotation set for new annotations. 
+* `outputAnnotationType` (String, no default): if this is set, it will be used as the annotation type for all created annotations. If it is not set, then the annotation type defined in the config file for this list is used, and if that is also empty, "Lookup" is used. 
+* `spaceAnnotationType` (String, default=SpaceToken): the annotation type that identifies space between words. One or more such tokens will be matched against space within gazetteer entries. 
+* `splitAnnotationType` (String, default=Split): the annotation type that identifies positions in the document that should not be crossed by matches. If this is set, no match will ever cross any occurrence of such an annotation. If not specified/empty, no split annotations are considered. 
+* `textFeature` (String, default: none): if specified, the name of a feature of the word annotation which is used instead of the underlying document text. This provides essentially the functionality of the FlexibleGazetteer or the IndirectExtendedGazetteer. Note that if matches are not restricted to word start or word end, and this is used to match against the text from a feature, then if a match occurs anywhere in the text of some word annotation, the annotation that is created will always start at the start of that word annotation (and analogously for the end). If this feature does not exist or is empty for an annotation, the whole annotation is ignored.
+* `wordAnnotationType` (String, default=Token): the annotation type that identifies the text that should be used for matching. If the textFeature parameter is empty, then the underlying document text of these anntoations is used, otherwise the value of the that feature. 
+
 ## <a name="configfile"></a>Configuration and List Files ##
 
 ## <a name="caching"></a>Caching ##
+
+When a gazetteer is first loaded for a config file (a .def or .yaml file, which in turns describes the gazetteer list files to load), then the ExtendedGazetteer PR will create a new gazetteer cache file. This cache file has the same name as the config file but with the file extension replaced by ".gazbin". When the gazetteer gets loaded and such a cache file exists, the cache file will be loaded instead of the original files.
+
+**NOTE: if a cache file exists, it will always be used, no matter if the config or gazetteer list files have been changed in the meantime!!!** This behavior has been implemented to make it easier for users to explicitly choose when to update the chache file. There is no automatism (e.g. modification dates, checksums etc). Instead, if the cache file should get re-created, simply delete it. 
+
 
 ## <a name="indirect"></a>Indirect Annotation ##
 
