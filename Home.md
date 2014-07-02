@@ -6,4 +6,5 @@ You can find more information in the following Wiki pages:
 * [[Extended Gazetteer]]: a processing resource to annotate documents based on gazetteer lists if the document text or the feature values of some annotatation type match. Much more scalable and flexible than the gazetteer implementations included with the GATE distribution
 * [[Feature Gazetteer]]: a processing resource to annotated, update or delete annotations if a feature matches entries in a gazetteer list
 * [[Java Regexp Annotator]]: a processing resource to annotate documents based on Java regular expressions if the document text or the feature values of some annotation type match.
+* [[Upgrading from older versions]]
 * Download from the releases section: https://github.com/johann-petrak/gateplugin-stringannotation/releases
