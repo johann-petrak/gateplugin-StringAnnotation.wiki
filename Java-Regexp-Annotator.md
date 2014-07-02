@@ -79,8 +79,6 @@ The following rule matches the word "lookmeup" ignoring the case of the match:
 The following illustrates the use of macros for matching dates (simplified and stripped down example):
 ```
 daynum=(?:[0-2]?[1-9]|10|20|30|31)
-daysuffix=(?:st|nd|rd|th|er)
-dayafter=(?:(?:(?:<<daysuffix>>? {1,3})|(?:\. {0,3}))(?:de {1,2})?)
 monthnum=(?:0?[1-9]|10|11|12)
 year4=(?:19[5-9][0-9]|20[0-2][0-9])
 
@@ -92,8 +90,6 @@ year4=(?:19[5-9][0-9]|20[0-2][0-9])
 
 |(<<year4>>)(-|\. ?| |/)(<<monthnum>>)\2(<<daynum>>)
 0 => Date kind="date",format="y.m.d",dayString=$4,monthString=$3,yearString=$1,monthIsNumber="true"
-
-
 ```
 
 
