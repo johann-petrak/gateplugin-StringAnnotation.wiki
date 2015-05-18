@@ -42,3 +42,8 @@ When a gazetteer is first loaded for a config file (a .def or .yaml file, which 
 If a gazetteer has been loaded from some config file using some particular case-sensitivity setting, then any new instance of a gazetteer PR (either ExtendedGazetteer or FeatureGazetteer) that use the same files and case sensitivity setting will automatically share the loaded data. This avoids using up memory for something that can be shared between several PRs. This is especially useful in situations where the same pipeline (with identical gazetteers) is loaded several times in order to process documents in parallel. 
 
 The ExtendedGazetteer and FeatureGazetteer PRs both will share their data if they are duplicated by the GATE Factory. 
+
+## Using from the GUI
+
+* The gazetteer does not support editing the gazetteer files from within the GUI. This feature would require the whole of all list files to get loaded into memory and since one of the design goals of this implementation was to be able to support very large gazetteers, the list files do not get loaded into memory.
+* An additional entry is added to the action menu for this PR: "Remove cache and re-initialize". This action will remove the cache file ".gazbin" before re-loading the gazetteer from the list files and thus creating a new, updated version of the cache file.
