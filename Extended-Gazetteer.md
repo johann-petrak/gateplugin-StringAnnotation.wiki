@@ -47,3 +47,4 @@ The ExtendedGazetteer and FeatureGazetteer PRs both will share their data if the
 
 * The gazetteer does not support editing the gazetteer files from within the GUI. This feature would require the whole of all list files to get loaded into memory and since one of the design goals of this implementation was to be able to support very large gazetteers, the list files do not get loaded into memory.
 * An additional entry is added to the action menu for this PR: "Remove cache and re-initialize". This action will remove the cache file ".gazbin" before re-loading the gazetteer from the list files and thus creating a new, updated version of the cache file.
+* If two PRs share the same GazStore and one of them gets re-initialized with a changed version, the other PRs will not see that change until they get re-initialized too
