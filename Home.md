@@ -1,4 +1,4 @@
-#GATE String Annotation Plugin
+# GATE String Annotation Plugin
 
 The GATE String Annotation Plugin provides processing resources for annotating document text based on gazetteer lists (similar to the GATE Default Gazetteer) or Java regular expressions. The processing resources also provide built-in support for annotating based on the values of annotation features instead of the original document text (similar to what can be achieved with the FlexibleGazetteer). In addition, there is a processing resource for annotating, updating or deleting annotations if some feature value matches an entry in a gazetteer list.
 
